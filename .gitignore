@@ -33,3 +33,6 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+
+# local notes, not published
+/README.md
