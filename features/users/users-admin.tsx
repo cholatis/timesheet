@@ -35,6 +35,7 @@ export type AdminUser = {
   role: string
   active: boolean
   notify_email: boolean
+  fills_timesheet: boolean
   linked: boolean
   git: GitIdentity[]
 }
@@ -50,6 +51,7 @@ const EMPTY: ProfileInput & { email: string } = {
   role: "pg",
   active: true,
   notify_email: true,
+  fills_timesheet: false,
 }
 
 export function UsersAdmin({ users, roles }: { users: AdminUser[]; roles: Role[] }) {
@@ -262,6 +264,7 @@ function ProfileForm({
     role: initial.role ?? "pg",
     active: initial.active ?? true,
     notify_email: initial.notify_email ?? true,
+    fills_timesheet: initial.fills_timesheet ?? false,
   })
   const [pending, start] = useTransition()
   const set = <K extends keyof typeof v>(k: K, val: (typeof v)[K]) =>
@@ -316,6 +319,15 @@ function ProfileForm({
         รับเมลแจ้งเตือนตอนเช้า
         <Switch checked={v.notify_email} onCheckedChange={(c) => set("notify_email", c)} />
       </label>
+      {v.role === "admin" ? (
+        <label className="flex items-center justify-between gap-3 text-sm">
+          <span>
+            กรอก timesheet ด้วย
+            <span className="block text-xs text-muted-foreground">Admin ได้เมลแจ้งเตือนเฉพาะเมื่อเปิดอันนี้</span>
+          </span>
+          <Switch checked={v.fills_timesheet} onCheckedChange={(c) => set("fills_timesheet", c)} />
+        </label>
+      ) : null}
       <Button type="submit" disabled={pending}>
         บันทึก
       </Button>

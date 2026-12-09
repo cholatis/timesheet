@@ -12,7 +12,7 @@ export default async function UsersPage() {
   const [{ data: profiles }, { data: roles }, { data: git }, { data: sharedMembers }] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id, email, full_name, nickname, emp_code, team, role, active, notify_email, auth_user_id")
+      .select("id, email, full_name, nickname, emp_code, team, role, active, notify_email, fills_timesheet, auth_user_id")
       .order("full_name"),
     supabase.from("roles").select("code, name").order("sort_order"),
     supabase.from("git_identities").select("id, profile_id, provider, username, external_id, shared").order("created_at"),

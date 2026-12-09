@@ -40,6 +40,7 @@ const profileSchema = z.object({
   role: z.string().min(1),
   active: z.boolean(),
   notify_email: z.boolean(),
+  fills_timesheet: z.boolean().default(false),
 })
 
 export type ProfileInput = z.input<typeof profileSchema>

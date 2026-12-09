@@ -20,7 +20,8 @@ export type ReminderTarget = {
 }
 
 /**
- * Who gets a reminder today: active PM/SA/PG with email on, and at least one
+ * Who gets a reminder today: active PM/SA/PG (or an Admin with
+ * `fills_timesheet`) with email on, and at least one
  * unfilled day: a working day among the last 5, or a weekend/holiday with
  * push/merge (Monday's mail covers Fri–Sun). Today itself is excluded (08:00).
  */
@@ -32,7 +33,10 @@ export async function findReminderTargets(today = todayBangkok(), onlyProfileId?
   let peopleQ = db.from("profiles").select("id, full_name, nickname, email, created_at, role, active, notify_email")
   peopleQ = onlyProfileId
     ? peopleQ.eq("id", onlyProfileId)
-    : peopleQ.eq("active", true).eq("notify_email", true).in("role", REMINDER_ROLES)
+    : peopleQ
+        .eq("active", true)
+        .eq("notify_email", true)
+        .or(`role.in.(${REMINDER_ROLES.join(",")}),fills_timesheet.eq.true`)
   const [{ data: people }, { data: holidays }, { data: entries }] = await Promise.all([
     peopleQ,
     db.from("holidays").select("date").gte("date", from).lte("date", today),

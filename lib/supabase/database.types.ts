@@ -381,6 +381,7 @@ export type Database = {
           created_at: string
           email: string
           emp_code: string | null
+          fills_timesheet: boolean
           full_name: string
           id: string
           nickname: string | null
@@ -395,6 +396,7 @@ export type Database = {
           created_at?: string
           email: string
           emp_code?: string | null
+          fills_timesheet?: boolean
           full_name: string
           id?: string
           nickname?: string | null
@@ -409,6 +411,7 @@ export type Database = {
           created_at?: string
           email?: string
           emp_code?: string | null
+          fills_timesheet?: boolean
           full_name?: string
           id?: string
           nickname?: string | null
