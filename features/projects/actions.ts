@@ -148,7 +148,14 @@ const repoSchema = z.object({
     .string()
     .trim()
     .min(1, "กรอก path ของ repo เช่น group/project")
-    .transform((v) => v.replace(/^\/+|\/+$/g, "").replace(/\.git$/, "")),
+    // accept a pasted repo URL too: https://github.com/org/repo(.git)
+    .transform((v) =>
+      v
+        .replace(/^https?:\/\/[^/]+/i, "")
+        .replace(/^\/+|\/+$/g, "")
+        .replace(/\.git$/, "")
+    )
+    .refine((v) => v.includes("/"), "ใส่ path เต็มรวมเจ้าของ เช่น org/repo (GitHub) หรือ group/project (GitLab)"),
   external_id: optionalText,
 })
 
